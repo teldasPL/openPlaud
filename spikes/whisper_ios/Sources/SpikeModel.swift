@@ -25,6 +25,8 @@ final class SpikeModel: ObservableObject {
     @Published var language = "pl"
     /// Tryb dokładny: bez dzielenia wg ciszy (VAD) i bez odrzucania fragmentów „bez mowy”.
     @Published var accurateMode = true
+    /// Ponowna transkrypcja fragmentów > 20 s bez tekstu (z przesunięciem i VAD).
+    @Published var repairGaps = true
     @Published var status = "1. Pobierz i załaduj model"
     @Published var busy = false
     @Published var modelReady = false
@@ -92,6 +94,7 @@ final class SpikeModel: ObservableObject {
 
         let lang = language
         let accurate = accurateMode
+        let repairGaps = self.repairGaps
         let modelName = loadedModel ?? selectedModel
         let poller = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor in
@@ -121,19 +124,32 @@ final class SpikeModel: ObservableObject {
                 let batteryStart = Self.batteryLevel()
                 let t0 = Date()
                 let results = try await kit.transcribe(audioPath: fileURL.path, decodeOptions: options)
+                let firstPassSeconds = Date().timeIntervalSince(t0)
+                var segments = results.flatMap(\.segments)
+
+                // Naprawa luk: Whisper czasem uznaje całe 30-sekundowe okno za puste.
+                let gapsBefore = Self.gapRanges(Self.spoken(segments), audioSeconds: Float(audioSeconds))
+                let coverageBefore = Self.coverage(segments, audioSeconds: audioSeconds)
+                var repaired = 0
+                if repairGaps && !gapsBefore.isEmpty {
+                    for (i, gap) in gapsBefore.enumerated() {
+                        status = "Naprawiam luki: \(i + 1) z \(gapsBefore.count)…"
+                        let fixed = try await repair(gap: gap, path: fileURL.path, audioSeconds: audioSeconds, language: lang)
+                        if !fixed.isEmpty { repaired += 1 }
+                        segments.append(contentsOf: fixed)
+                    }
+                    segments.sort { $0.start < $1.start }
+                }
                 let seconds = Date().timeIntervalSince(t0)
                 let batteryEnd = Self.batteryLevel()
-
-                let segments = results.flatMap(\.segments)
                 transcript = segments.map { "[\(Self.clock($0.start))] \($0.text.trimmingCharacters(in: .whitespaces))" }
                     .joined(separator: "\n")
                 if transcript.isEmpty { transcript = results.map(\.text).joined(separator: " ") }
 
                 let detected = results.first?.language ?? "?"
-                let spoken = segments.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
-                let coveredSeconds = spoken.reduce(Float(0)) { $0 + max(0, $1.end - $1.start) }
-                let coverage = Double(coveredSeconds) / max(audioSeconds, 1) * 100
-                let gaps = Self.longGaps(spoken, audioSeconds: Float(audioSeconds))
+                let coverage = Self.coverage(segments, audioSeconds: audioSeconds)
+                let gaps = Self.gapRanges(Self.spoken(segments), audioSeconds: Float(audioSeconds))
+                    .map { "\(Self.clock($0.0))–\(Self.clock($0.1))" }
                 report = """
                 Urządzenie: \(Self.deviceModel()), iOS \(UIDevice.current.systemVersion)
                 Model: \(modelName)
@@ -143,6 +159,8 @@ final class SpikeModel: ObservableObject {
                 Ładowanie modelu: \(String(format: "%.0f s", loadSeconds))
                 Czas transkrypcji: \(Self.clock(Float(seconds)))
                 Szybkość: \(String(format: "%.1f", audioSeconds / max(seconds, 1)))× czasu rzeczywistego
+                Pierwszy przebieg: \(Self.clock(Float(firstPassSeconds))), pokrycie \(String(format: "%.0f", coverageBefore))%, luk: \(gapsBefore.count)
+                Naprawa luk: \(repairGaps ? "naprawiono \(repaired) z \(gapsBefore.count)" : "wyłączona")
                 Pokrycie tekstem: \(String(format: "%.0f", coverage))% nagrania
                 Luki > 20 s bez tekstu: \(gaps.isEmpty ? "brak" : gaps.joined(separator: ", "))
                 1 godzina nagrania ≈ \(String(format: "%.0f", 60 * seconds / max(audioSeconds, 1))) min
@@ -172,16 +190,52 @@ final class SpikeModel: ObservableObject {
         return String(format: "%d:%02d:%02d", t / 3600, t % 3600 / 60, t % 60)
     }
 
+    static func spoken(_ segs: [TranscriptionSegment]) -> [TranscriptionSegment] {
+        segs.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
+    static func coverage(_ segs: [TranscriptionSegment], audioSeconds: Double) -> Double {
+        let covered = spoken(segs).reduce(Float(0)) { $0 + max(0, $1.end - $1.start) }
+        return min(100, Double(covered) / max(audioSeconds, 1) * 100)
+    }
+
     /// Fragmenty nagrania dłuższe niż 20 s, w których nie ma żadnego tekstu (np. pominięte okno).
-    static func longGaps(_ segs: [TranscriptionSegment], audioSeconds: Float) -> [String] {
-        var gaps: [String] = []
+    static func gapRanges(_ segs: [TranscriptionSegment], audioSeconds: Float) -> [(Float, Float)] {
+        var gaps: [(Float, Float)] = []
         var cursor: Float = 0
         for seg in segs.sorted(by: { $0.start < $1.start }) {
-            if seg.start - cursor > 20 { gaps.append("\(clock(cursor))–\(clock(seg.start))") }
+            if seg.start - cursor > 20 { gaps.append((cursor, seg.start)) }
             cursor = max(cursor, seg.end)
         }
-        if audioSeconds - cursor > 20 { gaps.append("\(clock(cursor))–\(clock(audioSeconds))") }
+        if audioSeconds - cursor > 20 { gaps.append((cursor, audioSeconds)) }
         return gaps
+    }
+
+    /// Ponowna transkrypcja luki: wycinek z zapasem 3 s, inne okno startowe, dzielenie wg ciszy.
+    private func repair(gap: (Float, Float), path: String, audioSeconds: Double, language: String) async throws -> [TranscriptionSegment] {
+        guard let kit else { return [] }
+        let from = max(0, Double(gap.0) - 3)
+        let to = min(audioSeconds, Double(gap.1) + 3)
+        let samples = try AudioProcessor.loadAudioAsFloatArray(fromPath: path, startTime: from, endTime: to)
+        let options = DecodingOptions(
+            verbose: false,
+            task: .transcribe,
+            language: language == "auto" ? nil : language,
+            temperature: 0.2,
+            detectLanguage: language == "auto",
+            skipSpecialTokens: true,
+            noSpeechThreshold: nil,
+            chunkingStrategy: .vad
+        )
+        let results = try await kit.transcribe(audioArray: samples, decodeOptions: options)
+        let offset = Float(from)
+        return Self.spoken(results.flatMap(\.segments)).compactMap { seg in
+            var s = seg
+            s.start += offset
+            s.end += offset
+            let mid = (s.start + s.end) / 2
+            return (mid >= gap.0 && mid <= gap.1) ? s : nil   // bez duplikatów z zapasu
+        }
     }
 
     static func batteryLevel() -> String {

@@ -21,6 +21,7 @@ struct ContentView: View {
                         ForEach(SpikeModel.languages, id: \.self) { Text(SpikeModel.languageName($0)).tag($0) }
                     }
                     Toggle("Tryb dokładny (bez pomijania ciszy)", isOn: $m.accurateMode)
+                    Toggle("Naprawiaj luki (ponowna transkrypcja)", isOn: $m.repairGaps)
                     Button("Wybierz plik audio") { showImporter = true }
                         .disabled(m.busy)
                     if let url = m.fileURL {
