@@ -1,0 +1,14 @@
+{
+  "name": "OpenPlaud",
+  "display_name": "openPlaud",
+  "bundle_id": "com.teldaspl.openplaud",
+  "ios": "17.0",
+  "info_plist": "Info.plist",
+  "sources": ["OpenPlaudApp.swift", "Models.swift", "Keychain.swift", "AppSettings.swift", "PlaudClient.swift",
+              "AudioConverter.swift", "HallucinationFilter.swift", "Transcriber.swift", "Summarizer.swift",
+              "Processor.swift", "LibraryView.swift", "RecordingDetailView.swift", "SettingsView.swift", "Exporter.swift"],
+  "packages": [
+    {"url": "https://github.com/argmaxinc/WhisperKit", "min": "1.1.1", "products": ["WhisperKit"]},
+    {"url": "https://github.com/element-hq/swift-ogg", "min": "0.0.4", "kind": "upToNextMinorVersion", "products": ["SwiftOGG"]}
+  ]
+}

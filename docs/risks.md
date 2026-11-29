@@ -15,3 +15,4 @@
 | R11 | Halucynacje Whispera na ciszy i pętle powtórzeń | Średni | Wysokie | Filtr w potoku transkrypcji (warunek T2) |
 | R12 | Nagrzewanie iPhone'a przy długich transkrypcjach | Średni | Średnie | Kolejka nocna przy ładowaniu, przetwarzanie w częściach, przerwy przy stanie „wysoka” |
 | R13 | Podsumowania online: treść firmowych spotkań trafia do dostawcy AI; koszty API przy 60–120 h nagrań miesięcznie | Średni | Pewne | Własny klucz właściciela; wysyłany tylko tekst (nie audio); wybór dostawcy bez trenowania na danych z API; licznik kosztów w aplikacji |
+| R14 | Dekoder Ogg (SwiftOGG) wczytuje całe nagranie do pamięci: ok. 0,8 GB na godzinę przy 48 kHz — przy nagraniach > 2 h może zabraknąć pamięci | Średni | Średnie | Test na nagraniu 1:13 w 0.1; w 0.2 dekoder strumieniowy |

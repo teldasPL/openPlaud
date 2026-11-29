@@ -1,0 +1,319 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F83A73E48FF8067D20D2BBAB /* OpenPlaudApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6044DBFDA1F84FBACD5FFCD5 /* OpenPlaudApp.swift */; };
+		67CC1AD4C6D5EF11ED004ABB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DC121B9F89496571B22031 /* Models.swift */; };
+		6A4D5D7C23F45C7DEEE9C62D /* Keychain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32E7D4F7B2BBBC6C116BB94E /* Keychain.swift */; };
+		09050D8305262DC01609161B /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62330321CA6E706C62E84DC6 /* AppSettings.swift */; };
+		EF190D58751293FB7042CBA6 /* PlaudClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08657AB16470C284DE52AC4 /* PlaudClient.swift */; };
+		9072F0E965E3FAE919729A15 /* AudioConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606CD321F280FCD569C6F730 /* AudioConverter.swift */; };
+		A4A6A529CB10E8E72C240E48 /* HallucinationFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 618DF32C0C14127501803B1E /* HallucinationFilter.swift */; };
+		0481240003833346FC73566B /* Transcriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF9A3486B413EB1D2CA7826 /* Transcriber.swift */; };
+		DBA08A9761A6D0FF4BE61D11 /* Summarizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D715F18939D110D09C0BADD /* Summarizer.swift */; };
+		B4D7EB6A4F7964D27428E7FE /* Processor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1BB120FE966C7E43B4C91D /* Processor.swift */; };
+		566B1233F7777E1D130A4347 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E6479E84FE0072A2EEBF85 /* LibraryView.swift */; };
+		7DDF6B72459C41B2EDD252F9 /* RecordingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 042B3414DF63D4F301ED4B88 /* RecordingDetailView.swift */; };
+		A18A3C3CCEB2E1776C7ED2CE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B7DC52EC2832689B185323 /* SettingsView.swift */; };
+		5D2E554607C0EBADDDB49EDB /* Exporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6338A11E045AF03F2B9ABD /* Exporter.swift */; };
+		F39A0F36FE99064F10DEF49A /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = C3E501E3498C7B4254F42F5D /* WhisperKit */; };
+		CE1DBD1B21A624BD33045DC1 /* SwiftOGG in Frameworks */ = {isa = PBXBuildFile; productRef = 76DCD4D270811AC310EFFF58 /* SwiftOGG */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		40BBF33E255B74C70CA7F643 /* OpenPlaud.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenPlaud.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6044DBFDA1F84FBACD5FFCD5 /* OpenPlaudApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenPlaudApp.swift; sourceTree = "<group>"; };
+		F7DC121B9F89496571B22031 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		32E7D4F7B2BBBC6C116BB94E /* Keychain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keychain.swift; sourceTree = "<group>"; };
+		62330321CA6E706C62E84DC6 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		A08657AB16470C284DE52AC4 /* PlaudClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaudClient.swift; sourceTree = "<group>"; };
+		606CD321F280FCD569C6F730 /* AudioConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioConverter.swift; sourceTree = "<group>"; };
+		618DF32C0C14127501803B1E /* HallucinationFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HallucinationFilter.swift; sourceTree = "<group>"; };
+		EEF9A3486B413EB1D2CA7826 /* Transcriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transcriber.swift; sourceTree = "<group>"; };
+		3D715F18939D110D09C0BADD /* Summarizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Summarizer.swift; sourceTree = "<group>"; };
+		0D1BB120FE966C7E43B4C91D /* Processor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Processor.swift; sourceTree = "<group>"; };
+		A0E6479E84FE0072A2EEBF85 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		042B3414DF63D4F301ED4B88 /* RecordingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailView.swift; sourceTree = "<group>"; };
+		62B7DC52EC2832689B185323 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BB6338A11E045AF03F2B9ABD /* Exporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporter.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		35B05AC48BACE1B7C852A1AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F39A0F36FE99064F10DEF49A /* WhisperKit in Frameworks */,
+				CE1DBD1B21A624BD33045DC1 /* SwiftOGG in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		23A13D7C0791021111B79DC3 = {
+			isa = PBXGroup;
+			children = (
+				809D349A39D1923B17162D1A /* Sources */,
+				A6303C9B5E4F30F56C5AAB5D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		809D349A39D1923B17162D1A /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				6044DBFDA1F84FBACD5FFCD5 /* OpenPlaudApp.swift */,
+				F7DC121B9F89496571B22031 /* Models.swift */,
+				32E7D4F7B2BBBC6C116BB94E /* Keychain.swift */,
+				62330321CA6E706C62E84DC6 /* AppSettings.swift */,
+				A08657AB16470C284DE52AC4 /* PlaudClient.swift */,
+				606CD321F280FCD569C6F730 /* AudioConverter.swift */,
+				618DF32C0C14127501803B1E /* HallucinationFilter.swift */,
+				EEF9A3486B413EB1D2CA7826 /* Transcriber.swift */,
+				3D715F18939D110D09C0BADD /* Summarizer.swift */,
+				0D1BB120FE966C7E43B4C91D /* Processor.swift */,
+				A0E6479E84FE0072A2EEBF85 /* LibraryView.swift */,
+				042B3414DF63D4F301ED4B88 /* RecordingDetailView.swift */,
+				62B7DC52EC2832689B185323 /* SettingsView.swift */,
+				BB6338A11E045AF03F2B9ABD /* Exporter.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A6303C9B5E4F30F56C5AAB5D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				40BBF33E255B74C70CA7F643 /* OpenPlaud.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		868BEDBFB5143FDC3BA3934D /* OpenPlaud */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAE3284F7F5BE2FAEDF683EA;
+			buildPhases = (
+				0A733386E7EB6A9FF8CE824E /* Sources */,
+				35B05AC48BACE1B7C852A1AF /* Frameworks */,
+				73A227ED9D07F62CA1168293 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenPlaud;
+			packageProductDependencies = (
+				C3E501E3498C7B4254F42F5D /* WhisperKit */,
+				76DCD4D270811AC310EFFF58 /* SwiftOGG */,
+			);
+			productName = OpenPlaud;
+			productReference = 40BBF33E255B74C70CA7F643 /* OpenPlaud.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		88F35B3D8851CDA0E12BA3C0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+			};
+			buildConfigurationList = 0D45CFF8B928CDEE8BF82612;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = pl;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				pl,
+				en,
+				Base,
+			);
+			mainGroup = 23A13D7C0791021111B79DC3;
+			packageReferences = (
+				16378F8681F714245D0B11FA,
+				ED40AC59A46A374E1751BC35,
+			);
+			productRefGroup = A6303C9B5E4F30F56C5AAB5D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				868BEDBFB5143FDC3BA3934D /* OpenPlaud */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		73A227ED9D07F62CA1168293 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0A733386E7EB6A9FF8CE824E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F83A73E48FF8067D20D2BBAB /* OpenPlaudApp.swift in Sources */,
+				67CC1AD4C6D5EF11ED004ABB /* Models.swift in Sources */,
+				6A4D5D7C23F45C7DEEE9C62D /* Keychain.swift in Sources */,
+				09050D8305262DC01609161B /* AppSettings.swift in Sources */,
+				EF190D58751293FB7042CBA6 /* PlaudClient.swift in Sources */,
+				9072F0E965E3FAE919729A15 /* AudioConverter.swift in Sources */,
+				A4A6A529CB10E8E72C240E48 /* HallucinationFilter.swift in Sources */,
+				0481240003833346FC73566B /* Transcriber.swift in Sources */,
+				DBA08A9761A6D0FF4BE61D11 /* Summarizer.swift in Sources */,
+				B4D7EB6A4F7964D27428E7FE /* Processor.swift in Sources */,
+				566B1233F7777E1D130A4347 /* LibraryView.swift in Sources */,
+				7DDF6B72459C41B2EDD252F9 /* RecordingDetailView.swift in Sources */,
+				A18A3C3CCEB2E1776C7ED2CE /* SettingsView.swift in Sources */,
+				5D2E554607C0EBADDDB49EDB /* Exporter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		FDA373D584111F707DC52B59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3E0E1FD20E940969A4AE2538 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		D83D567725B2DFFD2D8FD13A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "openPlaud";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8E6F4AC9268820F5F04C7782 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "openPlaud";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1;
+				INFOPLIST_FILE = Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D45CFF8B928CDEE8BF82612 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FDA373D584111F707DC52B59 /* Debug */,
+				3E0E1FD20E940969A4AE2538 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAE3284F7F5BE2FAEDF683EA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D83D567725B2DFFD2D8FD13A /* Debug */,
+				8E6F4AC9268820F5F04C7782 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		16378F8681F714245D0B11FA = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/argmaxinc/WhisperKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.1;
+			};
+		};
+		ED40AC59A46A374E1751BC35 = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/element-hq/swift-ogg";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.0.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C3E501E3498C7B4254F42F5D /* WhisperKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 16378F8681F714245D0B11FA;
+			productName = WhisperKit;
+		};
+		76DCD4D270811AC310EFFF58 /* SwiftOGG */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED40AC59A46A374E1751BC35;
+			productName = SwiftOGG;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 88F35B3D8851CDA0E12BA3C0 /* Project object */;
+}

@@ -14,6 +14,8 @@ Wynik: źródło nagrań przez konto PLAUD ✅, transkrypcja lokalna ✅ (4/5, 1
 
 ## Etap 1 — szkielet (MVP)
 
+**Wersja 0.1 (2026-11-29): zbudowana, czeka na test na iPhonie** — zakres i kryteria: `apps/apple/OpenPlaud/README.md`.
+
 1. Źródła nagrań: konto PLAUD, import plików, nagrywanie w aplikacji.
 2. Transkrypcja lokalna: polski domyślnie, automatyczne wykrywanie języka, słownik własnych terminów.
 3. Podsumowania: szablony (spotkanie, szkolenie, rozmowa, targi), własne polecenia, lista zadań, mapa myśli.
