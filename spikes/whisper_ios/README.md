@@ -5,10 +5,13 @@ Aplikacja testowa: lokalna transkrypcja (WhisperKit, model large-v3 turbo) i pom
 ## Przygotowanie (Mac)
 
 ```
-brew install xcodegen ffmpeg
+python3 -m pip install imageio-ffmpeg
 cd ~/openPlaud/spikes/plaud_connect && python3 plaud_test.py
-cd ~/openPlaud/spikes/whisper_ios && xcodegen generate && open OpenPlaudSpike.xcodeproj
+open ~/openPlaud/spikes/whisper_ios/OpenPlaudSpike.xcodeproj
 ```
+
+Plik projektu `OpenPlaudSpike.xcodeproj` jest w repozytorium — Homebrew i XcodeGen nie są potrzebne
+(Homebrew nie wspiera już Maców z Intelem). `project.yml` zostaje jako opis dla XcodeGen na Macu z M.
 
 Skrypt `plaud_test.py` zapisuje w `spikes/plaud_connect/downloads/`:
 - `<id>.ogg` — oryginał z PLAUD,

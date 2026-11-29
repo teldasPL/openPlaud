@@ -11,3 +11,4 @@
 | D7 | 2026-11-26 | Backend: Supabase UE; logowanie Google + e-mail w etapie 1, Apple po zakupie konta Apple Developer | Sign in with Apple wymaga płatnego członkostwa |
 | D8 | 2026-11-26 | W aplikacji PLAUD wyłączona Auto-transkrypcja | Inaczej zużywa 300 min |
 | D9 | 2026-11-26 | Budowanie aplikacji iOS na MacBooku M5 | MacBook Intel może nie uruchomić najnowszego Xcode (do weryfikacji) |
+| D10 | 2026-11-29 | Plik projektu Xcode trzymany w repozytorium; ffmpeg z pip (`imageio-ffmpeg`) | Homebrew od 09.2026 nie wspiera Maców Intel (XcodeGen i ffmpeg nie instalują się) |

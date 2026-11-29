@@ -265,10 +265,15 @@ def save_plaud_texts(detail: dict, base: str) -> None:
 
 def to_wav(src: str, dst: str) -> None:
     """Ogg/Opus → WAV 16 kHz mono (iPhone nie czyta .ogg; potrzebne do T2)."""
-    if not shutil.which("ffmpeg"):
-        print("Brak ffmpeg — pomijam konwersję do WAV (instalacja: brew install ffmpeg).")
-        return
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", dst], check=True)
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        try:  # gotowy ffmpeg z pip (działa też na Macach z Intelem, bez Homebrew)
+            import imageio_ffmpeg
+            ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        except ImportError:
+            print("Brak ffmpeg — pomijam konwersję do WAV (instalacja: python3 -m pip install imageio-ffmpeg).")
+            return
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", dst], check=True)
     print(f"Przekonwertowano do WAV → {dst} ({os.path.getsize(dst) / 1e6:.0f} MB)")
 
 
