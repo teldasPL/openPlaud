@@ -7,7 +7,7 @@
 | T1 | Połączenie z kontem PLAUD (`spikes/plaud_connect`) | Logowanie w przeglądarce, lista nagrań, pobrany plik audio; żadna minuta transkrypcji nie zużyta | ✅ Zaliczony 2026-11-26 (patrz `spikes/plaud_connect/RESULTS.md`) |
 | T2 | Whisper PL na iPhonie 15 Pro (`spikes/whisper_ios`) | Transkrypcja 25 min prawdziwego nagrania; zmierzony czas i oceniona jakość | ✅ Zaliczony warunkowo 2026-11-29: 1 h ≈ 15 min, pokrycie 89% (patrz RESULTS.md) |
 | T3a | Podsumowanie online z transkrypcji openPlaud vs podsumowanie PLAUD | Ocena 1–5: czy nasza transkrypcja (4/5) daje podsumowanie na poziomie PLAUD | W trakcie |
-| T3b | Podsumowanie lokalne (MLX na Macu M5: Bielik-Minitron-7B, Qwen3-4B, Gemma-3-4B) — `spikes/summary_local` | Ocena 1–5 każdego modelu, czas; najlepszy model → iPhone | Gotowy do uruchomienia |
+| T3b | Podsumowanie lokalne na iPhonie 15 Pro (MLX: Qwen3-4B, Gemma-3n E4B, Bielik-1.5B, Bielik-Minitron-7B) — `spikes/summary_ios` | Ocena 1–5 każdego modelu, czas, pamięć | Gotowy do uruchomienia |
 | T4 | Logowanie PLAUD z poziomu iOS (ryzyko R2) | Token uzyskany w aplikacji testowej na iPhonie | Do zrobienia |
 
 ## Etap 1 — szkielet (MVP)

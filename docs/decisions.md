@@ -13,3 +13,4 @@
 | D9 | 2026-11-26 | Budowanie aplikacji iOS na MacBooku M5 | MacBook Intel może nie uruchomić najnowszego Xcode (do weryfikacji) |
 | D10 | 2026-11-29 | Plik projektu Xcode trzymany w repozytorium; ffmpeg z pip (`imageio-ffmpeg`) | Homebrew od 09.2026 nie wspiera Maców Intel (XcodeGen i ffmpeg nie instalują się) |
 | D11 | 2026-11-29 | Model transkrypcji: large-v3-v20240930_626MB (bez turbo), tryb dokładny + automatyczna naprawa luk | Wyniki T2: turbo 2/5; pełny model ok. 3,5–4/5; naprawa luk 76% → 89% pokrycia |
+| D12 | 2026-11-29 | Lokalne podsumowania testujemy bezpośrednio na iPhonie (MLX Swift), nie na Macu | Mac właściciela ma procesor Intel (i9) — MLX nie działa; iPhone to i tak urządzenie docelowe |
