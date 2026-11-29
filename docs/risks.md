@@ -14,3 +14,4 @@
 | R10 | Apple Foundation Models (model AI na iPhonie) wymaga obsługiwanego języka systemu; polski nie jest obsługiwany, a Siri AI na iPhonie jest zablokowana w UE | Średni | Pewne (na dziś) | Lokalne podsumowania przez otwarty model (np. polski Bielik lub Qwen/Gemma przez MLX) — test T3; opcja online z własnym kluczem |
 | R11 | Halucynacje Whispera na ciszy i pętle powtórzeń | Średni | Wysokie | Filtr w potoku transkrypcji (warunek T2) |
 | R12 | Nagrzewanie iPhone'a przy długich transkrypcjach | Średni | Średnie | Kolejka nocna przy ładowaniu, przetwarzanie w częściach, przerwy przy stanie „wysoka” |
+| R13 | Podsumowania online: treść firmowych spotkań trafia do dostawcy AI; koszty API przy 60–120 h nagrań miesięcznie | Średni | Pewne | Własny klucz właściciela; wysyłany tylko tekst (nie audio); wybór dostawcy bez trenowania na danych z API; licznik kosztów w aplikacji |

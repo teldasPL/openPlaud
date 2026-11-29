@@ -14,3 +14,4 @@
 | D10 | 2026-11-29 | Plik projektu Xcode trzymany w repozytorium; ffmpeg z pip (`imageio-ffmpeg`) | Homebrew od 09.2026 nie wspiera Maców Intel (XcodeGen i ffmpeg nie instalują się) |
 | D11 | 2026-11-29 | Model transkrypcji: large-v3-v20240930_626MB (bez turbo), tryb dokładny + automatyczna naprawa luk | Wyniki T2: turbo 2/5; pełny model ok. 3,5–4/5; naprawa luk 76% → 89% pokrycia |
 | D12 | 2026-11-29 | Lokalne podsumowania testujemy bezpośrednio na iPhonie (MLX Swift), nie na Macu | Mac właściciela ma procesor Intel (i9) — MLX nie działa; iPhone to i tak urządzenie docelowe |
+| D13 | 2026-11-29 | **Podsumowania online** (własny klucz API) w etapie 1; transkrypcja zostaje lokalna. Warstwa AI za wspólnym interfejsem (lokalny / chmurowy model wymienny) | T3b: modele mieszczące się w pamięci iPhone'a 15 Pro dają jakość 1/5, lepsze się nie mieszczą (aplikacja się zamyka) |
