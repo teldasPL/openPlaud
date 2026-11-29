@@ -46,3 +46,30 @@ Wnioski:
 ## Próba 4 — do wykonania
 
 Ten sam model, tryb dokładny + naprawa luk. Cel: pokrycie ≥ 95%, brak luk 30 s.
+
+## Próba 4 (2026-11-29) — large-v3-v20240930_626MB, tryb dokładny + naprawa luk
+
+| Miara | Wynik |
+|---|---|
+| Ładowanie modelu | 117 s |
+| Całość (24:38) | **6:00 → 4,1× czasu rzeczywistego, 1 h ≈ 15 min** (pierwszy przebieg 4:33 + naprawa luk 1:27) |
+| Pokrycie | 76% → **89%**; naprawiono 7 z 7 pustych okien |
+| Pozostałe luki > 20 s | 1 (17:05–17:32) |
+| Fragment 0:58 („kukułcze jajo”) | odzyskany: „Po co chcecie mi pijerdowyć, to wkułcze jajo” |
+| Temperatura | normalna → **wysoka** (ładowarka) |
+
+Nowe problemy (do filtrów w produkcie):
+1. Pętla halucynacji w naprawionym fragmencie: „…ch…ch…ch…” (15:12).
+2. Halucynacje na ciszy/szumie: powtarzane „Tak.”, „Dzień dobry.”, „Pójdę.”.
+3. Pojedyncze znaki z innych alfabetów („cerтиfikat”, „wiosnđ”).
+
+## Decyzja PM: T2 ZALICZONY WARUNKOWO
+
+- Szybkość: zaliczona (1 h nagrania ≈ 15 min na iPhonie 15 Pro).
+- Pokrycie: puste okna naprawiane automatycznie; 89% (reszta to głównie cisza/przerwy).
+- Jakość: wystarczająca do podsumowań; do transkrypcji „słowo w słowo” — opcja online.
+- Warunki do etapu 1:
+  1. Filtr halucynacji: powtórzenia n-gramów, wysoki współczynnik kompresji, powtarzane krótkie frazy, znaki spoza alfabetu łacińskiego.
+  2. Kolejka nocna przy ładowaniu (temperatura „wysoka” przy 25 min — długie sesje targowe dzielić na części).
+  3. Słownik własnych terminów (Astat, Sinum, Energetab, TÜV, MMS, BDM) jako prompt Whispera.
+  4. Model domyślny: large-v3-v20240930_626MB (nie turbo).
