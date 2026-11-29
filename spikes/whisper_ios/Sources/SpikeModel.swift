@@ -113,6 +113,7 @@ final class SpikeModel: ObservableObject {
                     task: .transcribe,
                     language: lang == "auto" ? nil : lang,
                     detectLanguage: lang == "auto",
+                    skipSpecialTokens: true,
                     noSpeechThreshold: accurate ? nil : 0.6,
                     chunkingStrategy: accurate ? nil : .vad
                 )
@@ -129,6 +130,10 @@ final class SpikeModel: ObservableObject {
                 if transcript.isEmpty { transcript = results.map(\.text).joined(separator: " ") }
 
                 let detected = results.first?.language ?? "?"
+                let spoken = segments.filter { !$0.text.trimmingCharacters(in: .whitespaces).isEmpty }
+                let coveredSeconds = spoken.reduce(Float(0)) { $0 + max(0, $1.end - $1.start) }
+                let coverage = Double(coveredSeconds) / max(audioSeconds, 1) * 100
+                let gaps = Self.longGaps(spoken, audioSeconds: Float(audioSeconds))
                 report = """
                 Urządzenie: \(Self.deviceModel()), iOS \(UIDevice.current.systemVersion)
                 Model: \(modelName)
@@ -138,6 +143,8 @@ final class SpikeModel: ObservableObject {
                 Ładowanie modelu: \(String(format: "%.0f s", loadSeconds))
                 Czas transkrypcji: \(Self.clock(Float(seconds)))
                 Szybkość: \(String(format: "%.1f", audioSeconds / max(seconds, 1)))× czasu rzeczywistego
+                Pokrycie tekstem: \(String(format: "%.0f", coverage))% nagrania
+                Luki > 20 s bez tekstu: \(gaps.isEmpty ? "brak" : gaps.joined(separator: ", "))
                 1 godzina nagrania ≈ \(String(format: "%.0f", 60 * seconds / max(audioSeconds, 1))) min
                 Bateria: \(batteryStart) → \(batteryEnd)
                 Temperatura: \(Self.thermal(thermalStart)) → \(Self.thermal(ProcessInfo.processInfo.thermalState))
@@ -163,6 +170,18 @@ final class SpikeModel: ObservableObject {
     static func clock(_ s: Float) -> String {
         let t = Int(s)
         return String(format: "%d:%02d:%02d", t / 3600, t % 3600 / 60, t % 60)
+    }
+
+    /// Fragmenty nagrania dłuższe niż 20 s, w których nie ma żadnego tekstu (np. pominięte okno).
+    static func longGaps(_ segs: [TranscriptionSegment], audioSeconds: Float) -> [String] {
+        var gaps: [String] = []
+        var cursor: Float = 0
+        for seg in segs.sorted(by: { $0.start < $1.start }) {
+            if seg.start - cursor > 20 { gaps.append("\(clock(cursor))–\(clock(seg.start))") }
+            cursor = max(cursor, seg.end)
+        }
+        if audioSeconds - cursor > 20 { gaps.append("\(clock(cursor))–\(clock(audioSeconds))") }
+        return gaps
     }
 
     static func batteryLevel() -> String {
