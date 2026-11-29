@@ -73,3 +73,5 @@ Nowe problemy (do filtrów w produkcie):
   2. Kolejka nocna przy ładowaniu (temperatura „wysoka” przy 25 min — długie sesje targowe dzielić na części).
   3. Słownik własnych terminów (Astat, Sinum, Energetab, TÜV, MMS, BDM) jako prompt Whispera.
   4. Model domyślny: large-v3-v20240930_626MB (nie turbo).
+
+**Ocena właściciela produktu (próba 4): 4/5.**
