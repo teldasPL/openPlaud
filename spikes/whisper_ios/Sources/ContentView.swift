@@ -20,6 +20,7 @@ struct ContentView: View {
                     Picker("Język", selection: $m.language) {
                         ForEach(SpikeModel.languages, id: \.self) { Text(SpikeModel.languageName($0)).tag($0) }
                     }
+                    Toggle("Tryb dokładny (bez pomijania ciszy)", isOn: $m.accurateMode)
                     Button("Wybierz plik audio") { showImporter = true }
                         .disabled(m.busy)
                     if let url = m.fileURL {

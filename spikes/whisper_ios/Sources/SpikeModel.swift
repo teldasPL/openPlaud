@@ -9,8 +9,8 @@ final class SpikeModel: ObservableObject {
     static let models = [
         "openai_whisper-large-v3-v20240930_turbo_632MB",
         "openai_whisper-large-v3-v20240930_626MB",
+        "openai_whisper-large-v3_947MB",
         "openai_whisper-large-v3_turbo_954MB",
-        "openai_whisper-small",
     ]
     static let languages = ["pl", "auto", "en"]
     static func languageName(_ code: String) -> String {
@@ -23,6 +23,8 @@ final class SpikeModel: ObservableObject {
 
     @Published var selectedModel = SpikeModel.models[0]
     @Published var language = "pl"
+    /// Tryb dokładny: bez dzielenia wg ciszy (VAD) i bez odrzucania fragmentów „bez mowy”.
+    @Published var accurateMode = true
     @Published var status = "1. Pobierz i załaduj model"
     @Published var busy = false
     @Published var modelReady = false
@@ -89,6 +91,7 @@ final class SpikeModel: ObservableObject {
         UIApplication.shared.isIdleTimerDisabled = true
 
         let lang = language
+        let accurate = accurateMode
         let modelName = loadedModel ?? selectedModel
         let poller = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor in
@@ -110,7 +113,8 @@ final class SpikeModel: ObservableObject {
                     task: .transcribe,
                     language: lang == "auto" ? nil : lang,
                     detectLanguage: lang == "auto",
-                    chunkingStrategy: .vad
+                    noSpeechThreshold: accurate ? nil : 0.6,
+                    chunkingStrategy: accurate ? nil : .vad
                 )
                 let thermalStart = ProcessInfo.processInfo.thermalState
                 let batteryStart = Self.batteryLevel()
@@ -129,6 +133,7 @@ final class SpikeModel: ObservableObject {
                 Urządzenie: \(Self.deviceModel()), iOS \(UIDevice.current.systemVersion)
                 Model: \(modelName)
                 Język: \(lang) (wykryty: \(detected))
+                Tryb: \(accurate ? "dokładny (bez VAD)" : "szybki (VAD)")
                 Długość nagrania: \(Self.clock(Float(audioSeconds)))
                 Ładowanie modelu: \(String(format: "%.0f s", loadSeconds))
                 Czas transkrypcji: \(Self.clock(Float(seconds)))
