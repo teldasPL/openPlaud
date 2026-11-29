@@ -9,6 +9,10 @@ final class Processor: ObservableObject {
     static let shared = Processor()
 
     @Published private(set) var currentTitle: String?
+    @Published private(set) var currentRecordingID: String?
+    /// Początek bieżącego kroku i przewidywany czas (s) — do szacowania „pozostało ok. X min”.
+    @Published private(set) var stepStartedAt: Date?
+    @Published private(set) var stepEstimate: Double = 0
     @Published private(set) var stepText = ""
     @Published private(set) var progress: Double = 0
     @Published private(set) var queueCount = 0
@@ -134,6 +138,7 @@ final class Processor: ObservableObject {
     private func process(_ rec: Recording) async {
         let settings = AppSettings.shared
         currentTitle = rec.title
+        currentRecordingID = rec.id
         rec.errorMessage = nil
         do {
             // 1. Audio
@@ -159,6 +164,8 @@ final class Processor: ObservableObject {
             // 2. Transkrypcja lokalna
             if !rec.hasTranscript, let wav = rec.audioURL {
                 set(rec, .transcribing, "Transkrypcja…", 0)
+                // T2: 1 h nagrania ≈ 15 min na iPhonie 15 Pro (+ ładowanie modelu)
+                stepEstimate = max(60, rec.duration * 0.25) + (Transcriber.shared.loadedModel == nil ? 120 : 0)
                 let segments = try await Transcriber.shared.transcribe(
                     wav: wav, model: settings.whisperModel, language: settings.language,
                     vocabulary: settings.vocabularyTerms
@@ -187,6 +194,8 @@ final class Processor: ObservableObject {
     private func summarize(_ rec: Recording, template: SummaryTemplate) async {
         set(rec, .summarizing, "Podsumowanie…", 0)
         currentTitle = rec.title
+        currentRecordingID = rec.id
+        stepEstimate = 60
         do {
             let text = try await Summarizer.summarize(
                 title: rec.title, date: rec.createdAt,
@@ -210,11 +219,38 @@ final class Processor: ObservableObject {
         rec.status = status
         stepText = text
         progress = p
+        stepStartedAt = .now
+        stepEstimate = status == .downloading ? 20 : (status == .converting ? max(10, rec.duration * 0.02) : 0)
     }
 
     private func finishUI() {
         currentTitle = nil
+        currentRecordingID = nil
         stepText = ""
         progress = 0
+        stepStartedAt = nil
+        stepEstimate = 0
+    }
+
+    /// „pozostało ok. X min” — z postępu, a gdy go jeszcze nie ma, z szacunku na podstawie długości nagrania.
+    func remainingText(now: Date = .now) -> String? {
+        guard let start = stepStartedAt else { return nil }
+        let elapsed = now.timeIntervalSince(start)
+        let remaining: Double
+        if progress > 0.05 {
+            remaining = elapsed * (1 - progress) / progress
+        } else if stepEstimate > 0 {
+            remaining = max(0, stepEstimate - elapsed)
+        } else {
+            return nil
+        }
+        if remaining < 60 { return "pozostało mniej niż minuta" }
+        let minutes = Int((remaining / 60).rounded(.up))
+        return minutes >= 60 ? "pozostało ok. \(minutes / 60) h \(minutes % 60) min" : "pozostało ok. \(minutes) min"
+    }
+
+    func elapsedText(now: Date = .now) -> String {
+        guard let start = stepStartedAt else { return "" }
+        return "trwa \(Format.clock(now.timeIntervalSince(start)))"
     }
 }

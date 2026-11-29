@@ -22,6 +22,14 @@ struct RecordingDetailView: View {
             .pickerStyle(.segmented)
             .padding([.horizontal, .top])
 
+            if processor.currentRecordingID == rec.id {
+                ProcessingProgress()
+                    .padding(12)
+                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
+                    .padding(.horizontal)
+                    .padding(.top, 8)
+            }
+
             if let error = rec.errorMessage, rec.status == .failed {
                 Label(error, systemImage: "exclamationmark.triangle")
                     .font(.footnote).foregroundStyle(.red).padding(.horizontal).padding(.top, 6)
@@ -59,7 +67,7 @@ struct RecordingDetailView: View {
                     }
                     MarkdownView(markdown: summary) { seconds in player.play(from: seconds) }
                 } else if rec.status.isWorking {
-                    HStack { ProgressView(); Text(rec.status.label) }
+                    Text("Podsumowanie pojawi się tutaj po zakończeniu przetwarzania.").foregroundStyle(.secondary)
                 } else if rec.hasTranscript || (rec.source == .note && !rec.notes.isEmpty) {
                     Text(settings.summariesReady
                          ? "Brak podsumowania."
@@ -101,7 +109,7 @@ struct RecordingDetailView: View {
         } else {
             VStack(spacing: 12) {
                 Spacer()
-                if rec.status.isWorking { ProgressView(rec.status.label) } else { Text("Brak transkrypcji.").foregroundStyle(.secondary) }
+                Text(rec.status.isWorking ? "Transkrypcja pojawi się tutaj po zakończeniu." : "Brak transkrypcji.").foregroundStyle(.secondary)
                 Spacer()
             }
             .frame(maxWidth: .infinity)

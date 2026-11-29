@@ -148,14 +148,10 @@ struct StatusBanner: View {
             }
             if let title = processor.currentTitle {
                 Text(title).font(.footnote.bold()).lineLimit(1)
-                HStack {
-                    Text(processor.stepText)
-                    Spacer()
-                    if processor.queueCount > 1 { Text("w kolejce: \(processor.queueCount - 1)") }
+                ProcessingProgress()
+                if processor.queueCount > 1 {
+                    Text("W kolejce: \(processor.queueCount - 1)").font(.caption).foregroundStyle(.secondary)
                 }
-                .font(.caption).foregroundStyle(.secondary)
-                ProgressView(value: processor.progress)
-                Text("Nie blokuj ekranu, dopóki trwa przetwarzanie.").font(.caption2).foregroundStyle(.secondary)
             }
         }
     }
@@ -179,5 +175,37 @@ struct EmptyLibrary: View {
         }
         .font(.callout)
         .padding(.vertical, 6)
+    }
+}
+
+/// Postęp bieżącego kroku: procent, czas trwania i szacowany czas do końca (odświeżane co sekundę).
+struct ProcessingProgress: View {
+    @EnvironmentObject private var processor: Processor
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    Text(processor.stepText).font(.callout)
+                    Spacer()
+                    if processor.progress > 0 {
+                        Text("\(Int(processor.progress * 100))%").font(.callout.monospacedDigit().bold())
+                    }
+                }
+                if processor.progress > 0 {
+                    ProgressView(value: processor.progress)
+                } else {
+                    ProgressView().frame(maxWidth: .infinity, alignment: .leading)
+                }
+                HStack {
+                    Text(processor.elapsedText(now: context.date))
+                    Spacer()
+                    if let remaining = processor.remainingText(now: context.date) { Text(remaining) }
+                }
+                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                Text("Nie blokuj ekranu i nie zamykaj aplikacji, dopóki trwa przetwarzanie.")
+                    .font(.caption2).foregroundStyle(.secondary)
+            }
+        }
     }
 }
