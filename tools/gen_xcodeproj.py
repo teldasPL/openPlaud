@@ -96,7 +96,7 @@ def gen(spec):
                 '\t\t\t\tINFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;\n\t\t\t\tINFOPLIST_KEY_UILaunchScreen_Generation = YES;\n'
                 '\t\t\t\tINFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;\n'
                 f'\t\t\t\tIPHONEOS_DEPLOYMENT_TARGET = {spec.get("ios","17.0")};\n'
-                '\t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";\n\t\t\t\tMARKETING_VERSION = 0.1;\n'
+                '\t\t\t\tLD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";\n\t\t\t\tMARKETING_VERSION = ' + spec.get('version','0.1') + ';\n' + (f'\t\t\t\tDEVELOPMENT_TEAM = {spec["team"]};\n' if spec.get('team') else '') + ''
                 f'{infoline}\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = {bundle};\n\t\t\t\tPRODUCT_NAME = "$(TARGET_NAME)";\n\t\t\t\tSWIFT_VERSION = 5.0;\n\t\t\t\tTARGETED_DEVICE_FAMILY = "1,2";\n')
     o.append("/* Begin XCBuildConfiguration section */")
     o.append(f'\t\t{I("pd_dbg")} /* Debug */ = {{\n\t\t\tisa = XCBuildConfiguration;\n\t\t\tbuildSettings = {{\n{common}\t\t\t\tDEBUG_INFORMATION_FORMAT = dwarf;\n\t\t\t\tENABLE_TESTABILITY = YES;\n\t\t\t\tGCC_OPTIMIZATION_LEVEL = 0;\n\t\t\t\tONLY_ACTIVE_ARCH = YES;\n\t\t\t\tSWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;\n\t\t\t\tSWIFT_OPTIMIZATION_LEVEL = "-Onone";\n\t\t\t}};\n\t\t\tname = Debug;\n\t\t}};')

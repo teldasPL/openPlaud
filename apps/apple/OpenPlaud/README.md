@@ -1,30 +1,43 @@
-# openPlaud — aplikacja iOS/iPadOS (etap 1, wersja 0.1)
+# openPlaud — aplikacja iOS/iPadOS (wersja 0.2)
 
-## Co działa w 0.1
+Zamiennik aplikacji PLAUD bez limitu minut i bez abonamentu: nagrania z Plaud Note Pro → transkrypcja na iPhonie → podsumowanie przez Twój klucz API.
 
-| Obszar | Funkcja |
+## Jak to działa
+
+```
+Plaud Note Pro ──BLE──▶ aplikacja PLAUD ──▶ konto PLAUD (przesyłanie nie zużywa minut)
+                                                 │
+                                   oficjalne API PLAUD (OAuth, jak Plaud CLI)
+                                                 ▼
+openPlaud: pobranie audio ▶ WAV 16 kHz ▶ Whisper large-v3 na iPhonie ▶ podsumowanie (Claude / OpenAI / Gemini / własny serwer)
+```
+
+## Co nowego w 0.2
+
+| Obszar | Zmiana |
 |---|---|
-| Źródła | Konto PLAUD (OAuth jak Plaud CLI, synchronizacja listy, pobieranie audio), import plików audio, notatki tekstowe |
-| Audio | Ogg/Opus (PLAUD) i inne formaty → WAV 16 kHz mono (SwiftOGG + vDSP) |
-| Transkrypcja | Lokalnie, WhisperKit large-v3 (D11): tryb dokładny, naprawa pustych okien, filtr halucynacji, słownik terminów |
-| Podsumowania | Online (D13/D14): Claude, OpenAI, Gemini, własny serwer (API zgodne z OpenAI); 6 szablonów + własne polecenia; map-reduce dla małych modeli |
-| Czytanie | Podsumowanie z klikalnymi znacznikami czasu, transkrypcja zsynchronizowana z odtwarzaczem, notatki |
-| Eksport | Markdown, TXT, SRT |
-| Prywatność | Audio i transkrypcje lokalnie; do AI tylko tekst; sekrety w pęku kluczy |
+| Synchronizacja | Automatycznie: przy otwarciu aplikacji, co N min (domyślnie 5), w tle (iOS budzi aplikację), powiadomienie o nowych nagraniach |
+| Praca w tle | Po rozpoczęciu przetwarzania można wyjść z aplikacji — iOS 26+ pokazuje postęp na ekranie blokady; przerwane zadania wracają do kolejki |
+| Długie nagrania | Dekodowanie i transkrypcja w kawałkach (5 / 10 min, cięcie w ciszy) — stała pamięć także dla sesji kilkugodzinnych |
+| Powiadomienia | „Gotowe: <tytuł>” po zakończeniu w tle |
+| Diagnostyka | Bluetooth Plaud Note Pro (tylko odczyt: wersja protokołu, usługi, bateria), dziennik zdarzeń z eksportem |
 
-## Kryteria akceptacji 0.1
+## Co jest zweryfikowane, a co nie
 
-1. Połączenie z PLAUD z poziomu iPhone'a (ryzyko R2) i lista nagrań po synchronizacji.
-2. Nagranie z PLAUD: pobranie → transkrypcja → podsumowanie bez ręcznych kroków.
-3. Rozmowa telefoniczna z trybu rozmów Note Pro przetworzona tak samo.
-4. Notatka tekstowa bez nagrania.
-5. Eksport Markdown otwiera się w Notatkach/Plikach.
-
-## Poza zakresem 0.1 (backlog)
-
-Logowanie Apple/Google/e-mail, synchronizacja, www, praca w tle, nagrywanie w aplikacji, rozpoznawanie mówców,
-widok mapy myśli (na razie lista), interfejs EN (String Catalog), Bluetooth z Note Pro.
+| Element | Status |
+|---|---|
+| Logowanie do PLAUD, lista nagrań, pobranie audio | ✅ test T1 (Mac) i wersja 0.1 |
+| Transkrypcja PL (large-v3, 1 h ≈ 15 min na iPhonie 15 Pro, jakość 4/5) | ✅ test T2 |
+| Podział Ogg/Opus na kawałki | ✅ sprawdzony na pliku testowym 12 min (ffmpeg); ⏳ do sprawdzenia na iPhonie z prawdziwym nagraniem |
+| Kod 0.2 kompiluje się | ⏳ napisany bez Xcode — do sprawdzenia przy pierwszym budowaniu |
+| Praca w tle (BGContinuedProcessingTask) | ⏳ API iOS 26 — do sprawdzenia na iPhonie |
+| Aplikacja PLAUD przesyła nagrania w tle bez otwierania | ❓ test T5 |
+| Bezpośredni Bluetooth z firmware 1.8.1 | ❓ test T6 (diagnostyka), pobieranie — etap 3 |
 
 ## Budowanie
 
-Projekt Xcode generowany skryptem: `python3 tools/gen_xcodeproj.py apps/apple/OpenPlaud/project.json`.
+1. `cd ~/openPlaud && git pull`
+2. Projekt jest w repozytorium: `apps/apple/OpenPlaud/OpenPlaud.xcodeproj`. Po zmianie listy plików: `python3 tools/gen_xcodeproj.py apps/apple/OpenPlaud/project.json`.
+3. Zespół podpisywania (DEVELOPMENT_TEAM) jest zapisany w `project.json`.
+
+Testy krok po kroku: `TESTING.md`.

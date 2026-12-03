@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 enum RecordingSource: String, Codable {
-    case plaud, file, note
+    case plaud, file, note, device   // device = pobrane bezpośrednio z Plauda przez Bluetooth
 }
 
 enum RecordingStatus: String, Codable {

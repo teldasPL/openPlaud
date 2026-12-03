@@ -64,6 +64,16 @@ final class AppSettings: ObservableObject {
     @AppStorage("auto.transcribe") var autoTranscribe = true
     @AppStorage("auto.summarize") var autoSummarize = true
     @AppStorage("plaud.lastSync") var lastSyncTimestamp: Double = 0
+    /// Od kiedy nowe nagrania przetwarzamy automatycznie (moment pierwszej synchronizacji — bez całego archiwum).
+    @AppStorage("auto.since") var autoProcessSince: Double = 0
+    /// Co ile minut sprawdzać PLAUD, gdy aplikacja jest otwarta.
+    @AppStorage("sync.intervalMinutes") var syncIntervalMinutes = 5
+    /// Gemini: zawsze najnowszy model Flash (nazwa wpisana ręcznie tylko jako zapas).
+    @AppStorage("ai.gemini.alwaysNewest") var geminiAlwaysNewest = true
+    /// Profil użytkownika dołączany do każdego podsumowania (rola, firma, co jest ważne).
+    @AppStorage("ai.userProfile") var userProfile = ""
+    /// Znaczniki czasu [mm:ss] w podsumowaniu.
+    @AppStorage("ai.summaryTimestamps") var summaryTimestamps = false
 
     var provider: AIProvider {
         get { AIProvider(rawValue: providerRaw) ?? .anthropic }

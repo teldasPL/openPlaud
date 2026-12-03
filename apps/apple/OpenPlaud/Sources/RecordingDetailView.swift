@@ -75,7 +75,7 @@ struct RecordingDetailView: View {
                     Button("Podsumuj…") { showTemplates = true }
                         .buttonStyle(.borderedProminent)
                         .disabled(!settings.summariesReady)
-                } else if rec.source == .plaud || rec.source == .file {
+                } else if rec.source == .plaud || rec.source == .file || rec.source == .device {
                     Text("Nagranie nie jest jeszcze przetworzone.")
                     Button("Transkrybuj i podsumuj") { processor.enqueue(rec) }.buttonStyle(.borderedProminent)
                 }

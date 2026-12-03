@@ -21,6 +21,14 @@
 		7DDF6B72459C41B2EDD252F9 /* RecordingDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 042B3414DF63D4F301ED4B88 /* RecordingDetailView.swift */; };
 		A18A3C3CCEB2E1776C7ED2CE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62B7DC52EC2832689B185323 /* SettingsView.swift */; };
 		5D2E554607C0EBADDDB49EDB /* Exporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB6338A11E045AF03F2B9ABD /* Exporter.swift */; };
+		F4B001AF2C997ADD4DBF3CF4 /* BackgroundWork.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8D861420962DACC9B58F3E1 /* BackgroundWork.swift */; };
+		0B07EEAE7A93D14B4E9A850A /* PlaudBluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161F0E652C57992378CF260A /* PlaudBluetooth.swift */; };
+		5F2371507C877307B1F90AA8 /* DirectProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09EA2C387B0C0DC546BFDA09 /* DirectProtocol.swift */; };
+		1A29177D740FCCB48476BAA7 /* DirectCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DCFB14074B3EA864D72F58F /* DirectCrypto.swift */; };
+		46703D5118E65B9B107EA908 /* DirectAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8635244321F8933EE000CF74 /* DirectAPI.swift */; };
+		281D3C19E8F33D1DBA89C44B /* DirectBLE.swift in Sources */ = {isa = PBXBuildFile; fileRef = 323DC4F6C3FE1AE794CDD63B /* DirectBLE.swift */; };
+		3345AFFBC2E6AC4D9D0C0B6A /* DirectSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E74C15F0006F9A203C46152 /* DirectSync.swift */; };
+		FE877B8315116C407B9F50E5 /* DirectViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B4E75F84AC00450CC06A7B /* DirectViews.swift */; };
 		F39A0F36FE99064F10DEF49A /* WhisperKit in Frameworks */ = {isa = PBXBuildFile; productRef = C3E501E3498C7B4254F42F5D /* WhisperKit */; };
 		CE1DBD1B21A624BD33045DC1 /* SwiftOGG in Frameworks */ = {isa = PBXBuildFile; productRef = 76DCD4D270811AC310EFFF58 /* SwiftOGG */; };
 /* End PBXBuildFile section */
@@ -41,6 +49,14 @@
 		042B3414DF63D4F301ED4B88 /* RecordingDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingDetailView.swift; sourceTree = "<group>"; };
 		62B7DC52EC2832689B185323 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		BB6338A11E045AF03F2B9ABD /* Exporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporter.swift; sourceTree = "<group>"; };
+		C8D861420962DACC9B58F3E1 /* BackgroundWork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundWork.swift; sourceTree = "<group>"; };
+		161F0E652C57992378CF260A /* PlaudBluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaudBluetooth.swift; sourceTree = "<group>"; };
+		09EA2C387B0C0DC546BFDA09 /* DirectProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectProtocol.swift; sourceTree = "<group>"; };
+		0DCFB14074B3EA864D72F58F /* DirectCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectCrypto.swift; sourceTree = "<group>"; };
+		8635244321F8933EE000CF74 /* DirectAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectAPI.swift; sourceTree = "<group>"; };
+		323DC4F6C3FE1AE794CDD63B /* DirectBLE.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectBLE.swift; sourceTree = "<group>"; };
+		2E74C15F0006F9A203C46152 /* DirectSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectSync.swift; sourceTree = "<group>"; };
+		A7B4E75F84AC00450CC06A7B /* DirectViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -81,6 +97,14 @@
 				042B3414DF63D4F301ED4B88 /* RecordingDetailView.swift */,
 				62B7DC52EC2832689B185323 /* SettingsView.swift */,
 				BB6338A11E045AF03F2B9ABD /* Exporter.swift */,
+				C8D861420962DACC9B58F3E1 /* BackgroundWork.swift */,
+				161F0E652C57992378CF260A /* PlaudBluetooth.swift */,
+				09EA2C387B0C0DC546BFDA09 /* DirectProtocol.swift */,
+				0DCFB14074B3EA864D72F58F /* DirectCrypto.swift */,
+				8635244321F8933EE000CF74 /* DirectAPI.swift */,
+				323DC4F6C3FE1AE794CDD63B /* DirectBLE.swift */,
+				2E74C15F0006F9A203C46152 /* DirectSync.swift */,
+				A7B4E75F84AC00450CC06A7B /* DirectViews.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -179,6 +203,14 @@
 				7DDF6B72459C41B2EDD252F9 /* RecordingDetailView.swift in Sources */,
 				A18A3C3CCEB2E1776C7ED2CE /* SettingsView.swift in Sources */,
 				5D2E554607C0EBADDDB49EDB /* Exporter.swift in Sources */,
+				F4B001AF2C997ADD4DBF3CF4 /* BackgroundWork.swift in Sources */,
+				0B07EEAE7A93D14B4E9A850A /* PlaudBluetooth.swift in Sources */,
+				5F2371507C877307B1F90AA8 /* DirectProtocol.swift in Sources */,
+				1A29177D740FCCB48476BAA7 /* DirectCrypto.swift in Sources */,
+				46703D5118E65B9B107EA908 /* DirectAPI.swift in Sources */,
+				281D3C19E8F33D1DBA89C44B /* DirectBLE.swift in Sources */,
+				3345AFFBC2E6AC4D9D0C0B6A /* DirectSync.swift in Sources */,
+				FE877B8315116C407B9F50E5 /* DirectViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -230,7 +262,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 0.3;
+				DEVELOPMENT_TEAM = 49L3SYK52Z;
 				INFOPLIST_FILE = Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -251,7 +284,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 0.3;
+				DEVELOPMENT_TEAM = 49L3SYK52Z;
 				INFOPLIST_FILE = Info.plist;
 				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud;
 				PRODUCT_NAME = "$(TARGET_NAME)";

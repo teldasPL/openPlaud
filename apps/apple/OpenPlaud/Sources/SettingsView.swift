@@ -10,16 +10,36 @@ struct SettingsView: View {
     @State private var apiKey = ""
     @State private var connecting = false
     @State private var message: String?
+    @State private var testingAI = false
+    @State private var availableModels: [String] = []
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    NavigationLink {
+                        DirectView()
+                    } label: {
+                        Label("Połączenie z Plaudem (Bluetooth)", systemImage: "dot.radiowaves.left.and.right")
+                    }
+                } footer: {
+                    Text("Nagrania prosto z dyktafonu, bez aplikacji PLAUD.")
+                }
                 plaudSection
                 summarySection
                 transcriptionSection
-                Section("Automatyzacja") {
+                Section {
                     Toggle("Automatycznie transkrybuj nowe nagrania z PLAUD", isOn: $settings.autoTranscribe)
                     Toggle("Automatycznie podsumowuj po transkrypcji", isOn: $settings.autoSummarize)
+                    Stepper("Sprawdzaj PLAUD co \(settings.syncIntervalMinutes) min", value: $settings.syncIntervalMinutes, in: 1...60)
+                } header: {
+                    Text("Automatyzacja")
+                } footer: {
+                    Text("Gdy aplikacja jest otwarta, sprawdza PLAUD co podany czas. W tle iOS budzi ją sam, kilka razy w ciągu dnia. Po rozpoczęciu przetwarzania możesz wyjść z aplikacji — iOS pokaże postęp na ekranie blokady.")
+                }
+                Section("Diagnostyka") {
+                    NavigationLink("Diagnostyka Bluetooth (Plaud Note Pro)") { BluetoothDiagnosticsView() }
+                    NavigationLink("Dziennik zdarzeń") { LogView() }
                 }
                 Section("Prywatność") {
                     Text("Audio i transkrypcje zostają na tym iPhonie. Do usługi AI wysyłany jest wyłącznie tekst transkrypcji i Twoich notatek — tylko przy podsumowaniu. Klucze i tokeny są w pęku kluczy iOS.")
@@ -67,7 +87,7 @@ struct SettingsView: View {
         } header: {
             Text("Źródło nagrań: PLAUD")
         } footer: {
-            Text("Ważne: w aplikacji PLAUD wyłącz automatyczną transkrypcję (Ustawienia), żeby nie zużywała Twoich 300 minut. openPlaud pobiera samo audio.")
+            Text("Aplikacja PLAUD przesyła nagrania z urządzenia do konta PLAUD (to nie zużywa minut), a openPlaud pobiera z konta samo audio. W aplikacji PLAUD wyłącz automatyczną transkrypcję, żeby nie zużywała Twoich minut.")
         }
     }
 
@@ -78,6 +98,7 @@ struct SettingsView: View {
             Picker("Usługa AI", selection: Binding(get: { settings.provider }, set: { p in
                 settings.provider = p
                 apiKey = settings.apiKey(for: p) ?? ""
+                availableModels = []
             })) {
                 ForEach(AIProvider.allCases) { Text($0.label).tag($0) }
             }
@@ -86,6 +107,12 @@ struct SettingsView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .onSubmit { settings.setAPIKey(apiKey, for: settings.provider) }
+                    .onChange(of: apiKey) { _, newValue in
+                        // Zapis od razu po wklejeniu — bez tego klucz nie trafiał do pęku kluczy, a podsumowania były pomijane.
+                        if !newValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            settings.setAPIKey(newValue, for: settings.provider)
+                        }
+                    }
                 Button("Zapisz klucz") { settings.setAPIKey(apiKey, for: settings.provider); message = "Klucz zapisany w pęku kluczy." }
                     .disabled(apiKey.isEmpty)
             }
@@ -95,6 +122,28 @@ struct SettingsView: View {
             ))
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
+            if settings.provider == .gemini {
+                Toggle("Zawsze najnowszy model Flash", isOn: $settings.geminiAlwaysNewest)
+            }
+            Button {
+                Task {
+                    do {
+                        availableModels = try await Summarizer.listModels(settings: settings)
+                        if availableModels.isEmpty { message = "Brak modeli dla tego klucza." }
+                    } catch {
+                        message = "Nie udało się pobrać listy modeli: \(error.localizedDescription)"
+                    }
+                }
+            } label: { Text("Pobierz listę modeli") }
+            if !availableModels.isEmpty {
+                Picker("Model z listy", selection: Binding(
+                    get: { settings.model(for: settings.provider) },
+                    set: { settings.setModel($0, for: settings.provider) }
+                )) {
+                    Text("— wybierz —").tag("")
+                    ForEach(availableModels, id: \.self) { Text($0).tag($0) }
+                }
+            }
             if settings.provider == .custom {
                 TextField("Adres serwera", text: $settings.customBaseURL)
                     .textInputAutocapitalization(.never)
@@ -105,9 +154,21 @@ struct SettingsView: View {
                 ForEach(templates.all) { Text($0.name).tag($0.id) }
             }
             NavigationLink("Szablony i własne polecenia") { TemplatesView() }
+            NavigationLink("Mój profil (kontekst do podsumowań)") { ProfileView() }
+            Toggle("Znaczniki czasu w podsumowaniu", isOn: $settings.summaryTimestamps)
             Label(settings.summariesReady ? "Podsumowania gotowe" : "Uzupełnij klucz i model",
                   systemImage: settings.summariesReady ? "checkmark.circle" : "exclamationmark.circle")
                 .foregroundStyle(settings.summariesReady ? .green : .orange)
+            Button {
+                testingAI = true
+                Task {
+                    message = await Summarizer.testConnection(settings: settings)
+                    testingAI = false
+                }
+            } label: {
+                HStack { Text("Sprawdź połączenie z AI"); if testingAI { Spacer(); ProgressView() } }
+            }
+            .disabled(testingAI)
         } header: {
             Text("Podsumowania (online)")
         } footer: {
@@ -218,5 +279,43 @@ struct TemplateEditor: View {
                 }
             }
         }
+    }
+}
+
+struct LogView: View {
+    @State private var lines = Log.lines
+
+    var body: some View {
+        List {
+            if lines.isEmpty { Text("Dziennik jest pusty.").foregroundStyle(.secondary) }
+            ForEach(Array(lines.reversed().enumerated()), id: \.offset) { _, line in
+                Text(line).font(.caption2.monospaced())
+            }
+        }
+        .navigationTitle("Dziennik zdarzeń")
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                ShareLink(item: lines.joined(separator: "\n")) { Image(systemName: "square.and.arrow.up") }
+                Button("Wyczyść") { Log.clear(); lines = [] }
+            }
+        }
+        .onAppear { lines = Log.lines }
+    }
+}
+
+/// Profil: kim jestem i co jest dla mnie ważne — dołączany do każdego podsumowania.
+struct ProfileView: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        Form {
+            Section {
+                TextEditor(text: $settings.userProfile)
+                    .frame(minHeight: 220)
+            } footer: {
+                Text("Przykład: „Jestem handlowcem w dziale JEE firmy ASTAT Energetyka. Ważne są dla mnie: klienci, kwoty, terminy, konkurencja, następne kroki sprzedażowe. Pomijaj small talk.”")
+            }
+        }
+        .navigationTitle("Mój profil")
     }
 }

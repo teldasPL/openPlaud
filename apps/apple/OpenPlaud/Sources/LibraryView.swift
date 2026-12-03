@@ -39,6 +39,12 @@ struct LibraryView: View {
                 }
                 if recordings.isEmpty {
                     Section { EmptyLibrary(connected: plaud.isConnected) { showSettings = true } }
+                } else if plaud.isConnected, let last = processor.lastSyncAt {
+                    Section {
+                        Label("PLAUD sprawdzony \(last.formatted(date: .omitted, time: .shortened)) · automatycznie co \(settings.syncIntervalMinutes) min",
+                              systemImage: "checkmark.icloud")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
                 ForEach(grouped, id: \.day) { group in
                     Section(group.day.formatted(date: .complete, time: .omitted)) {
@@ -113,6 +119,7 @@ struct RecordingRow: View {
     private var icon: String {
         switch rec.source {
         case .plaud: return "waveform"
+        case .device: return "dot.radiowaves.left.and.right"
         case .file: return "doc.richtext"
         case .note: return "note.text"
         }
@@ -144,7 +151,7 @@ struct StatusBanner: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             if processor.isSyncing && processor.currentTitle == nil {
-                HStack { ProgressView(); Text("Synchronizacja z PLAUD…").font(.footnote) }
+                HStack { ProgressView(); Text("Sprawdzam nowe nagrania w PLAUD…").font(.footnote) }
             }
             if let title = processor.currentTitle {
                 Text(title).font(.footnote.bold()).lineLimit(1)
@@ -203,7 +210,9 @@ struct ProcessingProgress: View {
                     if let remaining = processor.remainingText(now: context.date) { Text(remaining) }
                 }
                 .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
-                Text("Nie blokuj ekranu i nie zamykaj aplikacji, dopóki trwa przetwarzanie.")
+                Text(BackgroundWork.shared.isContinuedProcessingAvailable
+                     ? "Możesz wyjść z aplikacji — przetwarzanie trwa dalej, a iOS pokazuje postęp na ekranie blokady."
+                     : "Nie blokuj ekranu i nie zamykaj aplikacji, dopóki trwa przetwarzanie.")
                     .font(.caption2).foregroundStyle(.secondary)
             }
         }

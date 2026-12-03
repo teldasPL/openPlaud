@@ -14,7 +14,14 @@ Wynik: źródło nagrań przez konto PLAUD ✅, transkrypcja lokalna ✅ (4/5, 1
 
 ## Etap 1 — szkielet (MVP)
 
-**Wersja 0.1 (2026-11-29): zbudowana, czeka na test na iPhonie** — zakres i kryteria: `apps/apple/OpenPlaud/README.md`.
+**Wersja 0.1 (2026-11-29): zbudowana.**
+**Wersja 0.2 (2026-12-01): napisana, czeka na zbudowanie i test na iPhonie** — synchronizacja automatyczna i w tle, przetwarzanie po wyjściu z aplikacji, długie nagrania w kawałkach, diagnostyka Bluetooth, dziennik. Zakres i testy: `apps/apple/OpenPlaud/README.md`, `apps/apple/OpenPlaud/TESTING.md`.
+
+| # | Test 0.2 | Kryterium | Status |
+|---|---|---|---|
+| T5 | Czy aplikacja PLAUD przesyła nagrania do konta w tle, bez otwierania (R16) | Nagranie pojawia się w openPlaud bez otwierania aplikacji PLAUD | Do zrobienia |
+| T6 | Diagnostyka BLE na firmware 1.8.1 | Odczytana wersja protokołu i lista usług | Do zrobienia |
+| T7 | Nagranie ≥ 2 h (R14) | Transkrypcja bez zamknięcia aplikacji | Do zrobienia |
 
 1. Źródła nagrań: konto PLAUD, import plików, nagrywanie w aplikacji.
 2. Transkrypcja lokalna: polski domyślnie, automatyczne wykrywanie języka, słownik własnych terminów.
@@ -38,6 +45,13 @@ Wynik: źródło nagrań przez konto PLAUD ✅, transkrypcja lokalna ✅ (4/5, 1
 
 - Lokalne podsumowania na iPhonie 18 Pro (większy RAM; kandydaci: Bielik-Minitron-7B, Qwen3-4B) i ewentualnie uprawnienie „Increased Memory Limit”.
 
-- Bezpośrednia synchronizacja z PLAUD Note Pro przez BLE (inżynieria wsteczna).
+- Bezpośrednia synchronizacja z PLAUD Note Pro przez BLE (inżynieria wsteczna) — po teście T6 (decyzja D18). Prototyp: handshake protokołu 20/30 → lista nagrań → pobranie → odszyfrowanie kontenera PLAUD.AI.
 - Lokalna transkrypcja na Windows (opcjonalny pomocnik whisper.cpp).
 - Przygotowanie do App Store: polityka prywatności, analiza regulaminu PLAUD, nazwa.
+
+## Wersja 0.3 (plan, 2026-12-02)
+
+1. Rozpoznawanie mówców lokalnie na iPhonie (diarization) — „Mówca 1, 2…” w transkrypcji i podsumowaniu.
+2. Ręczne nazwanie mówcy (opcjonalnie) + zapis próbki głosu, żeby rozpoznawać go w kolejnych nagraniach (wzór: BetterScribe).
+3. Wybór usługi i modelu AI osobno dla każdego szablonu (D20).
+4. Profile podsumowań jak w PLAUD: gotowe zestawy szablon + profil.

@@ -7,21 +7,21 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		AC6DFA1F632E55EA2F764568 /* SummaryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E3160C5D87D7743AC3B676 /* SummaryApp.swift */; };
-		7D8C568128F529F665E3C733 /* SummaryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB038943E598CC05FEBE90 /* SummaryModel.swift */; };
-		6450E2F47D41AC8F8246A859 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2138B0A1366C0A03E43C42FC /* SummaryView.swift */; };
-		B21600D0809343748619BE59 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = 9A990CFB0B7AEEB5197D8BD2 /* MLXLLM */; };
-		DEB2B548CF5FE268BA47A857 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 33AECD0D545A2419D181BFDB /* MLXLMCommon */; };
-		6F67C1AC07F94BEBA86DDC00 /* MLXHuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 063D15AC118B99A889BEC61C /* MLXHuggingFace */; };
-		D7FD57D213EA998B2C866150 /* HuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 4EECCFB5EED333CDEC1893CD /* HuggingFace */; };
 		01369698A2180C6D6871B6C3 /* Tokenizers in Frameworks */ = {isa = PBXBuildFile; productRef = 74964D047CFD06BD623B176B /* Tokenizers */; };
+		6450E2F47D41AC8F8246A859 /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2138B0A1366C0A03E43C42FC /* SummaryView.swift */; };
+		6F67C1AC07F94BEBA86DDC00 /* MLXHuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 063D15AC118B99A889BEC61C /* MLXHuggingFace */; };
+		7D8C568128F529F665E3C733 /* SummaryModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EB038943E598CC05FEBE90 /* SummaryModel.swift */; };
+		AC6DFA1F632E55EA2F764568 /* SummaryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9E3160C5D87D7743AC3B676 /* SummaryApp.swift */; };
+		B21600D0809343748619BE59 /* MLXLLM in Frameworks */ = {isa = PBXBuildFile; productRef = 9A990CFB0B7AEEB5197D8BD2 /* MLXLLM */; };
+		D7FD57D213EA998B2C866150 /* HuggingFace in Frameworks */ = {isa = PBXBuildFile; productRef = 4EECCFB5EED333CDEC1893CD /* HuggingFace */; };
+		DEB2B548CF5FE268BA47A857 /* MLXLMCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 33AECD0D545A2419D181BFDB /* MLXLMCommon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		2138B0A1366C0A03E43C42FC /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
 		98515BFA341B569566DF108D /* OpenPlaudSummary.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenPlaudSummary.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9E3160C5D87D7743AC3B676 /* SummaryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryApp.swift; sourceTree = "<group>"; };
 		E1EB038943E598CC05FEBE90 /* SummaryModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryModel.swift; sourceTree = "<group>"; };
-		2138B0A1366C0A03E43C42FC /* SummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,6 +40,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		11ABC9FC9B294291364783E1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				98515BFA341B569566DF108D /* OpenPlaudSummary.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		2E8B404CAA4D342A944CD11C = {
 			isa = PBXGroup;
 			children = (
@@ -58,20 +66,12 @@
 			path = Sources;
 			sourceTree = "<group>";
 		};
-		11ABC9FC9B294291364783E1 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				98515BFA341B569566DF108D /* OpenPlaudSummary.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
 		1928455F2189FCCBA46678FE /* OpenPlaudSummary */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 8DBB194A2C8501A926C8CD4B;
+			buildConfigurationList = 8DBB194A2C8501A926C8CD4B /* Build configuration list for PBXNativeTarget "OpenPlaudSummary" */;
 			buildPhases = (
 				F55531C25E4137D3632B3BD4 /* Sources */,
 				294D455D2801A36CA7158B49 /* Frameworks */,
@@ -103,7 +103,7 @@
 				LastSwiftUpdateCheck = 2650;
 				LastUpgradeCheck = 2650;
 			};
-			buildConfigurationList = F7EE58FCCE4FB96AA2F26CA2;
+			buildConfigurationList = F7EE58FCCE4FB96AA2F26CA2 /* Build configuration list for PBXProject "OpenPlaudSummary" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = pl;
 			hasScannedForEncodings = 0;
@@ -114,9 +114,9 @@
 			);
 			mainGroup = 2E8B404CAA4D342A944CD11C;
 			packageReferences = (
-				89DC6F4533D14976A904A2BA,
-				4511FFC0883C50BBB34863B6,
-				AD8B2D569B33A9453D8E2A1C,
+				89DC6F4533D14976A904A2BA /* XCRemoteSwiftPackageReference "mlx-swift-lm" */,
+				4511FFC0883C50BBB34863B6 /* XCRemoteSwiftPackageReference "swift-huggingface" */,
+				AD8B2D569B33A9453D8E2A1C /* XCRemoteSwiftPackageReference "swift-transformers" */,
 			);
 			productRefGroup = 11ABC9FC9B294291364783E1 /* Products */;
 			projectDirPath = "";
@@ -151,23 +151,29 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		D9AB33A1559A3465ACD18373 /* Debug */ = {
+		1009F27C5D7FDC31996A5365 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 49L3SYK52Z;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "openPlaud T3";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				SDKROOT = iphoneos;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud.summary;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				DEBUG_INFORMATION_FORMAT = dwarf;
-				ENABLE_TESTABILITY = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				ONLY_ACTIVE_ARCH = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Debug;
+			name = Release;
 		};
 		2E3B57F2FF0735B26C2DBD2C /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -175,11 +181,11 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -189,13 +195,17 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 49L3SYK52Z;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "openPlaud T3";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud.summary;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -204,39 +214,28 @@
 			};
 			name = Debug;
 		};
-		1009F27C5D7FDC31996A5365 /* Release */ = {
+		D9AB33A1559A3465ACD18373 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "openPlaud T3";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.teldaspl.openplaud.summary;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Release;
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F7EE58FCCE4FB96AA2F26CA2 = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				D9AB33A1559A3465ACD18373 /* Debug */,
-				2E3B57F2FF0735B26C2DBD2C /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		8DBB194A2C8501A926C8CD4B = {
+		8DBB194A2C8501A926C8CD4B /* Build configuration list for PBXNativeTarget "OpenPlaudSummary" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				714669FF1137300261486B31 /* Debug */,
@@ -245,18 +244,19 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		F7EE58FCCE4FB96AA2F26CA2 /* Build configuration list for PBXProject "OpenPlaudSummary" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D9AB33A1559A3465ACD18373 /* Debug */,
+				2E3B57F2FF0735B26C2DBD2C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		89DC6F4533D14976A904A2BA = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 3.33.0;
-			};
-		};
-		4511FFC0883C50BBB34863B6 = {
+		4511FFC0883C50BBB34863B6 /* XCRemoteSwiftPackageReference "swift-huggingface" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/huggingface/swift-huggingface";
 			requirement = {
@@ -264,7 +264,15 @@
 				minimumVersion = 0.9.0;
 			};
 		};
-		AD8B2D569B33A9453D8E2A1C = {
+		89DC6F4533D14976A904A2BA /* XCRemoteSwiftPackageReference "mlx-swift-lm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ml-explore/mlx-swift-lm";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 3.33.0;
+			};
+		};
+		AD8B2D569B33A9453D8E2A1C /* XCRemoteSwiftPackageReference "swift-transformers" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/huggingface/swift-transformers";
 			requirement = {
@@ -275,30 +283,30 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		9A990CFB0B7AEEB5197D8BD2 /* MLXLLM */ = {
+		063D15AC118B99A889BEC61C /* MLXHuggingFace */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 89DC6F4533D14976A904A2BA;
-			productName = MLXLLM;
+			package = 89DC6F4533D14976A904A2BA /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXHuggingFace;
 		};
 		33AECD0D545A2419D181BFDB /* MLXLMCommon */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 89DC6F4533D14976A904A2BA;
+			package = 89DC6F4533D14976A904A2BA /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
 			productName = MLXLMCommon;
-		};
-		063D15AC118B99A889BEC61C /* MLXHuggingFace */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 89DC6F4533D14976A904A2BA;
-			productName = MLXHuggingFace;
 		};
 		4EECCFB5EED333CDEC1893CD /* HuggingFace */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4511FFC0883C50BBB34863B6;
+			package = 4511FFC0883C50BBB34863B6 /* XCRemoteSwiftPackageReference "swift-huggingface" */;
 			productName = HuggingFace;
 		};
 		74964D047CFD06BD623B176B /* Tokenizers */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AD8B2D569B33A9453D8E2A1C;
+			package = AD8B2D569B33A9453D8E2A1C /* XCRemoteSwiftPackageReference "swift-transformers" */;
 			productName = Tokenizers;
+		};
+		9A990CFB0B7AEEB5197D8BD2 /* MLXLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 89DC6F4533D14976A904A2BA /* XCRemoteSwiftPackageReference "mlx-swift-lm" */;
+			productName = MLXLLM;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
